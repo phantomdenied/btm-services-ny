@@ -60,19 +60,7 @@ h1{font-size:clamp(3.5rem,6.3vw,5.9rem)}
 .winter{background:#081e38;color:white}
 .winter .btn{text-decoration:none}
 .winter img{max-width:100%}
-.menuBtn{display:none}
-@media(max-width:1050px){
-.menuBtn{display:grid;place-items:center;width:44px;height:44px;padding:0;margin-left:8px;background:none;border:0;border-radius:6px;color:inherit;cursor:pointer}
-.menuBtn:focus-visible{outline:2px solid #0864d5}
-.menuBtn svg{width:28px}
-.menuBtn .x,.menuBtn[aria-expanded=true] .bars{display:none}
-.menuBtn[aria-expanded=true] .x{display:inline}
-header .btn{margin-left:auto}
-nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-top:1px solid #ccd8e6;box-shadow:0 10px 14px #0a203c33;flex-direction:column;align-items:stretch;gap:0}
-nav.open{display:flex}
-nav a{padding:15px max(6vw,20px);font-size:1.05rem;border-bottom:1px solid #e3ebf3}
-nav a:last-child{border-bottom:0}
-.copy{width:58%}.heroLogo{width:41%}}
+@media(max-width:1050px){nav{display:none}.copy{width:58%}.heroLogo{width:41%}}
 @media(max-width:800px){
 html{scroll-padding-top:56px}
 header,section,footer{padding-inline:5vw}
@@ -89,8 +77,7 @@ footer{font-size:.9rem}.winter .poster{grid-row:1}
 .outline{background:none;box-shadow:inset 0 0 0 1px #ffffffa8}
 .outline:hover{background:#ffffff1f}
 header .btn{white-space:nowrap}
-@media(max-width:480px){.brand{font-size:1.1rem}.brand .mark{width:68px}header .btn{padding:10px 9px;font-size:.82rem}.menuBtn{width:42px;margin-left:4px;margin-right:-6px}}
-@media(max-width:350px){.brand{font-size:.95rem}.brand .mark{width:52px}header .btn{padding:9px 7px;font-size:.76rem}}
+@media(max-width:365px){.brand div{font-size:1rem}}
 
 #area .map{display:block;max-width:435px;width:100%;cursor:zoom-in}
 #area .map img{width:100%;display:block;border-radius:12px;border:1px solid #456485}
@@ -107,9 +94,8 @@ header .btn{white-space:nowrap}
 </defs></svg>
 <header>
 <a class="brand" href="#top"><svg viewBox="0 0 1536 768" class="mark" role="img" aria-label="BTM"><image href="btm.webp" width="1536" height="768" clip-path="url(#cut)"/></svg><div>SERVICES <span>NY</span></div></a>
-<nav id="menu"><a href="#services">Services</a><a href="#work">Our Work</a><a href="#area">Service Area</a><a href="#contact">Contact</a></nav>
+<nav><a href="#services">Services</a><a href="#work">Our Work</a><a href="#area">Service Area</a><a href="#contact">Contact</a></nav>
 <a class="btn" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Get an Estimate</a>
-<button class="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="x" d="M5 5l14 14M19 5 5 19"/></svg></button>
 </header>
 <main>
 <section class="hero">
@@ -146,19 +132,6 @@ header .btn{white-space:nowrap}
 </section></main>
 <footer><div class="links"><svg viewBox="0 0 1536 768" class="mark" role="img" aria-label="BTM"><image href="btm.webp" width="1536" height="768" clip-path="url(#cut)"/></svg><b>BTM Services NY</b></div><div class="links"><a href="https://www.instagram.com/btmservicesny/">Instagram</a><a href="https://www.facebook.com/people/BTM-Services-NY/61596367023982/">Facebook</a></div></footer>
 <script>
-const menu = document.getElementById('menu')
-const menuBtn = document.querySelector('.menuBtn')
-function setMenu(open) {
-  menu.classList.toggle('open', open)
-  menuBtn.setAttribute('aria-expanded', String(open))
-}
-menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')))
-document.addEventListener('click', event => {
-  if (event.target.closest('#menu a') || !event.target.closest('header')) setMenu(false)
-})
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuBtn.focus() }
-})
 const services=[
 ['Home Repairs','Small fixes and general handyman work around the house.','M21 13 31 2 36 2 60 24 60 29 51 39 47 39 36 29 12 60Q9 63 6 60L3 57Q1 55 4 52L30 23 21 16Z M27 14 29 16 38 6 36 4Z'],
 ['Installations','Get mirrors, shelving and bathroom fixtures in place.','M15 8H39L48 12V24L37 28H33L29 44H35L40 51V59H9V51L14 46 19 28 12 25 9 21V12Z M15 13V16H26V13Z M15 19V22H24V19Z M33 12V24H36V12Z M17 50V53H34V50Z M50 13H55V23H50Z M57 16H64V20H57Z M34 30H40L36 36H33Z'],
