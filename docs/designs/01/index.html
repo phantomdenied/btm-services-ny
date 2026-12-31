@@ -7,30 +7,74 @@
 <link rel="icon" href="logo.jpg">
 <style>
 @font-face{font-family:Barlow;src:url(barlow.ttf);font-weight:800;font-display:swap}
-*{box-sizing:border-box}body{margin:0;color:#0a203c;font:16px/1.55 Arial,sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}header,section,footer{padding-inline:max(6vw,(100vw - 1240px)/2)}header,nav,.brand,.btn,.links,footer,.label{display:flex;align-items:center}header,footer{justify-content:space-between;padding-block:15px}nav{gap:3vw;font-weight:bold;font-size:.95rem}.brand{gap:10px;font:800 2rem Barlow;white-space:nowrap}.brand span{color:#0864d5}.brand svg{width:51px}.btn{display:inline-flex;justify-content:center;background:#0864d5;color:white;padding:13px 23px;border-radius:6px;font-weight:bold;gap:10px}.btn:hover{background:#064da5;text-decoration:none}.btn svg{width:21px}
+*{box-sizing:border-box}body{margin:0;color:#0a203c;font:16px/1.55 Arial,sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}header,section,footer{padding-inline:max(6vw,(100vw - 1240px)/2)}header,nav,.brand,.btn,.links,footer,.label{display:flex;align-items:center}header,footer{justify-content:space-between;padding-block:15px}nav{gap:3vw;font-weight:bold;font-size:.95rem}.brand{gap:10px;font:800 2rem Barlow;white-space:nowrap}.brand span{color:#0864d5}.btn{display:inline-flex;justify-content:center;background:#0864d5;color:white;padding:13px 23px;border-radius:6px;font-weight:bold;gap:10px}.btn:hover{background:#064da5;text-decoration:none}.btn svg{width:21px}
 .hero{background:linear-gradient(90deg,#02152df7,#041c39dd 32%,#061e3e66 63%,#0018320a),url(home.jpg) center 54%/cover;color:white;padding-block:clamp(68px,7vw,116px)}
 .label{font-weight:bold;font-size:.88rem;letter-spacing:2px;text-transform:uppercase;gap:12px;color:#0964ce}.label:before{content:"";width:38px;height:3px;background:#1984ff}.hero .label{color:white}
 h1,h2,h3{font:800 clamp(3rem,6.25vw,5.8rem)/.99 Barlow;text-transform:uppercase;margin:22px 0}h1 span{color:#65baff;display:block}p{font-size:1.15rem;max-width:510px;margin:0 0 30px}.links{gap:16px;flex-wrap:wrap}.links .btn{padding:16px 26px}.outline{background:#061c3959;border:1px solid #ffffffa8}.links .outline{padding:15px 25px}
-section{padding-block:68px}h2{font-size:clamp(2.6rem,4vw,4rem);margin-top:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}article{padding:27px 23px;border:1px solid #dce4ef;border-radius:10px;box-shadow:0 5px 17px #0a203c08}article svg{width:40px;color:#0864d5}h3{font-size:1.65rem;margin:16px 0 12px}article p{font-size:1rem;color:#425571;margin:0}.project,.contact{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:7vw}.project{background:#f0f5fb}.project img{width:100%;max-width:470px;justify-self:center;border-radius:12px}.contact{background:#071e39;color:white}.contact .label{color:#78c3ff}.contact a:not(.btn),.project a{font-weight:bold;text-decoration:underline}.contact p:last-child{margin:18px 0 0}footer{padding-block:26px;gap:20px;flex-wrap:wrap}footer img{width:60px;border-radius:50%}
-@media(max-width:950px){.grid{grid-template-columns:1fr 1fr}nav{display:none}.hero{background-position:60% center}}
-@media(max-width:680px){header,section,footer{padding-inline:5vw}.brand{font-size:1.35rem;gap:5px}.brand svg{width:36px}header .btn{padding:11px;font-size:.86rem}header .btn svg{display:none}.hero{background-image:linear-gradient(90deg,#03162deb,#03162d88),url(home.jpg);padding-block:75px}h1{font-size:10.1vw}.label{font-size:.78rem}.links{gap:10px}.links .btn{padding:14px 13px;font-size:.9rem}.links .outline{padding:13px}p{font-size:1.04rem}.project,.contact,.grid{grid-template-columns:1fr}section{padding-block:48px}article{padding:20px}article svg{float:left;margin-right:18px;width:32px}article p{margin-left:50px}h3{margin-top:3px;font-size:1.45rem}footer{font-size:.9rem}}
+section{padding-block:68px}h2{font-size:clamp(2.6rem,4vw,4rem);margin-top:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}.project,.contact{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:7vw}.project{background:#f0f5fb}.project img{width:100%;max-width:470px;justify-self:center;border-radius:12px}.contact{background:#071e39;color:white}.contact .label{color:#78c3ff}.contact a:not(.btn),.project a{font-weight:bold;text-decoration:underline}.contact p:last-child{margin:18px 0 0}footer{padding-block:26px;gap:20px;flex-wrap:wrap}footer img{width:60px;border-radius:50%}
+
+.mark{display:block;width:100%}
+.brand .mark,footer .mark{width:clamp(100px,10vw,148px)}
+header{padding-block:8px}
+.hero{display:flex;align-items:center;justify-content:space-between;background-image:linear-gradient(90deg,#01152cf7,#051934c9 50%,#00142c77),url(home.jpg)}
+.heroLogo{width:46%;order:2;filter:drop-shadow(0 12px 18px #0008)}
+.copy{width:53%}
+h1{font-size:clamp(3.5rem,6.3vw,5.9rem)}
+.serviceLayout{display:grid;grid-template-columns:40% 55%;align-items:center;justify-content:space-between}
+.grid{display:block;margin:0}
+details{border-bottom:1px solid #ccd8e6}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:15px;font-weight:bold;padding:13px 0}
+summary::-webkit-details-marker{display:none}
+summary svg{width:26px;color:#0964ce}
+summary:after{content:'+';margin-left:auto;font-size:1.25rem;color:#0964ce}
+details[open] summary:after{content:'?'}
+details p{font-size:1rem;margin:0 0 15px 41px}
+.poster{display:block;justify-self:center;cursor:zoom-in}
+.poster img{display:block;width:100%;border-radius:10px}
+.winter{background:#081e38;color:white}
+.winter .label{color:#73c5ff}
+.winter .btn{text-decoration:none}
+.winter img{max-width:100%}
+@media(max-width:1050px){nav{display:none}.links .btn{padding:13px}.links{gap:10px}.copy{width:58%}.heroLogo{width:41%}}
+@media(max-width:800px){
+header,section,footer{padding-inline:5vw}
+.brand{font-size:1.35rem;gap:5px}.brand .mark{width:clamp(78px,22vw,120px)}
+header .btn{padding:10px;font-size:.85rem}header .btn svg{display:none}
+.hero{flex-direction:column;text-align:center;padding-block:36px 45px;background-position:center}
+.heroLogo{order:0;width:min(86%,360px);margin-bottom:20px}.copy{width:100%}
+.hero .label,.hero .links{justify-content:center}.hero .label:after{content:'';width:38px;height:3px;background:#1984ff}
+h1{font-size:clamp(2.55rem,11vw,4.5rem);margin:16px 0}.label{font-size:.8rem}
+.links .btn{font-size:.88rem;padding:13px 11px}p{font-size:1.04rem}.hero p{margin-inline:auto}
+.project,.contact,.serviceLayout{grid-template-columns:1fr;gap:30px}section{padding-block:42px}
+footer{font-size:.9rem}.winter .poster{grid-row:1}
+}
+@media(max-width:365px){.brand div{font-size:1rem}.hero .links{flex-direction:column}}
 </style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<clipPath id="cut"><path clip-rule="evenodd" d="M47 718 L189 490 101 476 Q72 455 112 436 L187 391 Q169 381 195 359 L205 351 Q186 340 215 315 Q204 303 237 278 Q225 271 258 230 Q278 184 299 235 L315 215 Q302 211 335 185 L358 137 Q376 106 394 149 L437 213 535 131 Q548 121 560 130 L592 153 675 122 705 130 826 25 Q844 15 859 29 L974 126 1008 117 1141 215 1152 205 1166 218 Q1163 204 1188 191 L1211 145 Q1228 106 1247 151 L1293 215 1311 210 1324 222 1341 252 1368 290 1360 294 1389 327 1382 337 1407 365 1402 379 1488 421 Q1498 439 1477 447 L1437 482 1285 739 1265 745 1184 745 Q1143 746 1160 711 L1205 629 1097 710 Q1069 719 1054 696 L1019 598 949 734 930 744 810 744 Q780 735 804 701 L916 513 865 513 735 737 718 745 589 745 572 730 575 716 Q536 743 453 745 L71 743 Q48 740 47 718 Z M346 521 L361 497 513 497 Q498 521 454 521 Z M274 637 L291 608 467 608 Q494 611 430 637 Z M636 622 Q644 592 626 572 L661 505 722 505 654 625 Z M1117 433 L1255 433 1134 520 Z"/></clipPath>
+</defs></svg>
 <header>
-<a class="brand" href="#top"><svg viewBox="0 0 60 48" aria-hidden="true"><path fill="#0864d5" d="M0 25 30 0 44 12V6h8v13l8 6-5 5L30 10 5 30z"/><path fill="#092345" d="M10 29 30 13 50 29V46H10z"/><path fill="white" d="M23 26h6v6h-6zm8 0h6v6h-6zm-8 8h6v6h-6zm8 0h6v6h-6z"/></svg><div>BTM SERVICES <span>NY</span></div></a>
+<a class="brand" href="#top"><svg viewBox="0 0 1536 768" class="mark" role="img" aria-label="BTM"><image href="btm.png" width="1536" height="768" clip-path="url(#cut)"/></svg><div>SERVICES <span>NY</span></div></a>
 <nav><a href="#services">Services</a><a href="#work">Our Work</a><a href="#area">Service Area</a><a href="#contact">Contact</a></nav>
 <a class="btn" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Get an Estimate</a>
 </header>
 <main>
 <section class="hero">
-<div class="label">Better Than Most</div>
+<div class="heroLogo"><svg viewBox="0 0 1536 768" class="mark" role="img" aria-label="BTM"><image href="btm.png" width="1536" height="768" clip-path="url(#cut)"/></svg></div><div class="copy"><div class="label">Better Than Most</div>
 <h1>Handyman &amp;<span>Property Maintenance</span></h1>
 <p>From bathroom upgrades to lawn care and snow removal, Tyler handles the work inside and outside your home.</p>
-<div class="links"><a class="btn" href="#contact">Request an Estimate</a><a class="btn outline" href="#services">View Services</a></div>
+<div class="links"><a class="btn" href="#contact">Request an Estimate</a><a class="btn outline" href="#services">View Services</a></div></div>
 </section>
 <section id="services"><div class="label">What we do</div><h2>Our Services</h2>
-<div class="grid"></div></section>
+<div class="serviceLayout"><div class="grid"></div>
+<a class="poster" href="services.jpg" aria-label="Open the full-size BTM Services NY banner"><img src="services.jpg" alt="BTM Services NY handyman and property maintenance services in Putnam, Westchester, Dutchess and Fairfield counties"></a></div></section>
+<section class="project winter">
+<div><div class="label">Winter services</div><h2>Snow removal</h2><p>Need your driveway plowed or your walkway cleared and salted? Send Tyler your town and a photo of the area to ask about scheduling.</p>
+<a class="btn" href="mailto:tyler@btmservicesny.com?subject=Snow%20removal%20estimate">Ask about snow removal</a></div>
+<a class="poster" href="snow.jpg" aria-label="Open the full-size snow removal flyer"><img src="snow.jpg" alt="BTM Services NY snow removal, walkway clearing and salting"></a>
+</section>
 <section class="project" id="work">
-<img src="bath.jpg" alt="Danbury bathroom before and after, from exposed framing to a finished vanity and glass shower">
+<a class="poster" href="bath.jpg"><img src="bath.jpg" alt="Danbury bathroom before and after, from exposed framing to a finished vanity and glass shower"></a>
 <div><div class="label">Our work in Danbury, CT</div><h2>Bathroom renovation</h2>
 <p>Starting with exposed studs, Tyler brought this bathroom back together with a new vanity, an arched mirror and a sliding glass shower door. Black fixtures tie the sink and shower together.</p>
 <a href="https://www.facebook.com/people/BTM-Services-NY/61596367023982/">See BTM on Facebook</a></div>
@@ -41,7 +85,7 @@ section{padding-block:68px}h2{font-size:clamp(2.6rem,4vw,4rem);margin-top:12px}.
 <a class="btn" href="mailto:tyler@btmservicesny.com?subject=Estimate%20request&amp;body=Hi%20Tyler%2C%0A%0AI%27d%20like%20an%20estimate%20for%3A%20%0ATown%3A%20%0APreferred%20timing%3A%20%0AName%3A%20">Email Tyler for an Estimate</a>
 <p><a href="mailto:tyler@btmservicesny.com">tyler@btmservicesny.com</a></p></div>
 </section></main>
-<footer><div class="links"><img src="logo.jpg" alt="Better Than Most"><b>BTM Services NY</b></div><div class="links"><a href="https://www.instagram.com/btmservicesny/">Instagram</a><a href="https://www.facebook.com/people/BTM-Services-NY/61596367023982/">Facebook</a></div></footer>
+<footer><div class="links"><svg viewBox="0 0 1536 768" class="mark" role="img" aria-label="BTM"><image href="btm.png" width="1536" height="768" clip-path="url(#cut)"/></svg><b>BTM Services NY</b></div><div class="links"><a href="https://www.instagram.com/btmservicesny/">Instagram</a><a href="https://www.facebook.com/people/BTM-Services-NY/61596367023982/">Facebook</a></div></footer>
 <script>
 const services=[
 ['Home Repairs','Small fixes and general handyman work around the house.','M3 12 12 3l9 9M5 11v10h14V11M10 21v-7h4v7'],
@@ -53,5 +97,5 @@ const services=[
 ['Demolition','Remove old materials to make room for your renovation.','M4 8l6-6 11 11-6 6zM10 14l-8 7 1 1 9-6'],
 ['Snow Removal','Driveway plowing, walkway clearing and salting.','M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M3 10l4-1-1-4m12 14-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1']
 ]
-document.querySelector('.grid').innerHTML=services.map(([title,desc,d])=>`<article><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="${d}"/></svg><h3>${title}</h3><p>${desc}</p></article>`).join('')
+document.querySelector('.grid').innerHTML=services.map(([title,desc,d])=>`<details><summary><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="${d}"/></svg>${title}</summary><p>${desc}</p></details>`).join('')
 </script></html>
