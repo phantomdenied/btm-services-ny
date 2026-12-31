@@ -14,3 +14,7 @@ GitHub Pages serves the `docs/` folder on `main`. No build step is required.
 2. Add a link to the new look in `docs/designs/index.html` and this list. Use relative links for GitHub Pages.
 3. Preview with `python -m http.server 8000 --directory docs` and open http://localhost:8000/designs/.
 4. Push to main to publish. To change the default design, update both links in `docs/index.html`.
+
+## Style 2
+
+[Mountain Sunset & Chrome](https://phantomdenied.github.io/btm-services-ny/designs/02/) pairs the original BTM logo and promotional graphics with a generated mountain background.

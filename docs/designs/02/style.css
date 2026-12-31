@@ -1,0 +1,70 @@
+@font-face{font-family:Trade;src:url(barlow.ttf);font-weight:800;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#040d1b;color:#f6fbff;font:1rem/1.55 Arial,sans-serif;--gutter:max(5vw,(100vw - 1320px)/2);--steel:linear-gradient(#fff 8%,#bfcde0 47%,#7792b2 50%,#fff 73%,#a3b9cf);--angle:polygon(7% 0,100% 0,93% 100%,0 100%)}
+a{color:inherit;text-underline-offset:4px}
+header,.brand,nav,.btn,.links,footer,.counties,summary,.rack a{display:flex;align-items:center}
+header,section,footer{padding-inline:var(--gutter)}
+header,footer{justify-content:space-between;padding-block:12px;background:linear-gradient(#102339,#020817)}
+header{border-bottom:2px solid #46ceff;box-shadow:0 0 14px #0288ff;position:relative;z-index:1}
+header a,.btn,.rack a{text-decoration:none}
+.brand,.btn,.rack,.label,h1,h2,.counties b{font:800 1.2rem/1.04 Trade,Impact,sans-serif;text-transform:uppercase}
+.brand{font-size:1.85rem;gap:8px;white-space:nowrap}
+.brand div,.rack span,h1,h2,.slogan,.plate span,.counties b{transform:skew(-10deg)}
+.brand span,.label,.counties b,nav a:hover,footer a:hover{color:#59ceff}
+.mark{width:110px;display:block}
+nav,.links{gap:clamp(16px,2vw,38px);font-weight:bold}
+nav{font-size:.95rem}
+.btn{display:inline-flex;gap:10px;justify-content:center;color:white;padding:15px 32px;clip-path:var(--angle);background:linear-gradient(#b4faff,#0084ef 10%,#005ac7 52%,#003c91 55%,#0967cf 92%,#89edff);text-shadow:0 2px 3px #00152d;letter-spacing:.4px}
+.btn svg{width:21px}
+.btn:hover,.rack a:hover,.rack a:focus-visible{filter:brightness(1.35)}
+.hero{position:relative;isolation:isolate;display:grid;grid-template-columns:23% 48% 23%;gap:3%;align-items:center;min-height:clamp(530px,46vw,790px);padding-block:42px 66px;background:#051b34 url(mountains.jpg) center/100% 100% no-repeat}
+.hero:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 56%,#000e22d9 0%,#00153286 25%,transparent 60%)}
+.emblem{grid-column:2;grid-row:1;text-align:center;filter:drop-shadow(0 5px 5px #000b)}
+.emblem .mark{width:86%;margin:auto}
+.silver,h2,.plate span{background:var(--steel);background-clip:text;color:transparent;filter:drop-shadow(0 3px 1px #020a14)}
+.slogan,.plate{font:italic 1000 clamp(1.55rem,2.9vw,2.8rem)/1.15 Arial,sans-serif;text-transform:uppercase;letter-spacing:-.05em;-webkit-text-stroke:1px #e8f3ff}
+.plate{position:relative;isolation:isolate;margin:8px auto 12px;width:95%;padding:6px 0;background:var(--steel);clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);font-size:clamp(2rem,3.65vw,3.6rem)}
+.plate:before{content:'';position:absolute;inset:3px;background:linear-gradient(#091521,#0755a2 45%,#021f46 52%,#030b15);clip-path:inherit;z-index:-1}
+.plate span{display:block}
+h1{font-size:clamp(1.35rem,2.18vw,2.15rem);margin:0;text-shadow:0 2px 4px #000,0 0 12px #000}
+.emblem .btn{margin-top:26px;font-size:1.4rem;padding:17px 42px}
+.rack{display:grid;gap:12px;font-size:clamp(1.1rem,1.8vw,1.7rem);filter:drop-shadow(0 0 6px #00a2ff)}
+.left{grid-column:1;grid-row:1}
+.rack a{background:linear-gradient(170deg,#ffffff,#2087f7 60%,#8cffff);clip-path:var(--angle);position:relative;isolation:isolate;padding:12px 8% 12px 13%;gap:8%;min-height:clamp(58px,5vw,78px)}
+.rack a:before{content:'';position:absolute;inset:2px;clip-path:inherit;background:linear-gradient(160deg,#00579b,#011b39 45%,#010818);z-index:-1}
+.rack a:hover:before,.rack a:focus-visible:before{background:#064e98}
+.rack svg,summary svg{width:clamp(24px,2.6vw,39px);flex:none;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.7}
+.counties{padding:20px 5%;justify-content:center;gap:22px;text-align:center;background:linear-gradient(#07376d,#001731);border-block:2px solid #1aaaff;box-shadow:0 0 14px #008aff;position:relative;font-size:1.1rem;font-weight:bold}
+.counties b{font-size:1.45rem}
+section:not(.hero){padding-block:clamp(54px,6vw,96px);border-bottom:1px solid #1a4165}
+.label{letter-spacing:2px}
+h2{font-size:clamp(2.6rem,4.4vw,4.8rem);margin:8px 0 26px;width:fit-content}
+.serviceLayout,.project,.contact{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw}
+.serviceLayout{grid-template-columns:37% 1fr}
+#services,#work{background:radial-gradient(ellipse at bottom right,#103660,transparent 70%)}
+summary{list-style:none;cursor:pointer;gap:15px;font-size:1.12rem;font-weight:bold;padding:13px 0}
+summary::-webkit-details-marker{display:none}
+summary svg{width:26px;color:#59ceff}
+summary:after{content:'+';margin-left:auto;color:#59ceff}
+details[open] summary:after{content:'−'}
+details{border-bottom:1px solid #305579}
+details p{margin:0 0 18px 41px}
+p{font-size:1.1rem;color:#d6e6f6;max-width:51ch}
+.poster{cursor:zoom-in;display:block;border:2px solid #2faefb;border-radius:12px;overflow:hidden;box-shadow:0 0 22px #007fff55}
+.poster img{display:block;width:100%}
+#work .poster{max-width:435px;justify-self:center}
+.project .btn,.contact .btn{margin-top:10px}
+footer,.links{flex-wrap:wrap;gap:15px}
+@media(max-width:1020px){
+nav{display:none}.hero{padding-inline:3vw;grid-template-columns:24% 48% 24%;gap:2%;min-height:470px}
+.rack a{padding-block:9px}.slogan{font-size:2.8vw}.plate{font-size:3.7vw}.counties{font-size:1rem}
+}
+@media(max-width:760px){
+header{padding-block:10px}.brand{font-size:1.25rem;gap:4px}.brand .mark{width:22vw;max-width:110px}header .btn{font-size:1rem;padding:12px 16px}header .btn svg{display:none}
+.hero{display:flex;flex-direction:column;gap:0;padding:40px 5vw 36px;background-size:auto 100%;background-position:center}
+.emblem{width:min(100%,470px)}.emblem .mark{width:95%}.slogan{font-size:clamp(1.2rem,5.7vw,2rem)}.plate{font-size:clamp(1.65rem,7vw,2.8rem)}
+h1{font-size:clamp(1.1rem,4.7vw,1.55rem)}.emblem .btn{margin-top:22px;padding:15px 28px;font-size:1.22rem}
+.rack{display:none}.counties{flex-direction:column;gap:6px;font-size:.96rem}.counties b{font-size:1.22rem}
+.serviceLayout,.project,.contact{grid-template-columns:1fr;gap:34px}.winter .poster{grid-row:1}
+h2{font-size:clamp(2.15rem,9.5vw,3.4rem)}footer{padding-block:24px}
+}
