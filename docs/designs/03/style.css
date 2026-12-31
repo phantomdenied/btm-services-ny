@@ -70,3 +70,8 @@ footer,.links{flex-wrap:wrap;gap:20px}
 #area .map{display:block;max-width:435px;width:100%;cursor:zoom-in}
 #area .map img{width:100%;display:block;border-radius:12px;border:1px solid #456485}
 #area .map{margin-bottom:24px}
+
+.feedback{margin:24px 0 28px;max-width:50ch;border-left:4px solid #edaa2c;padding:2px 0 2px 20px}
+.feedback blockquote{margin:0 0 12px;font:italic clamp(1.25rem,1.7vw,1.5rem)/1.42 Georgia,serif}
+.feedback figcaption{font-size:1rem;font-weight:bold}
+.feedback span{font-weight:400;font-size:.9rem;color:#45617a}

@@ -88,3 +88,8 @@ header{background:#05172d;color:white;border-bottom:2px solid #21a8ff}
 .intro{padding:30px var(--edge) 40px}
 #area{gap:10px}
 }
+
+.feedback{margin:24px 0 28px;max-width:50ch;border-left:4px solid #0864d5;padding:2px 0 2px 20px}
+.feedback blockquote{margin:0 0 12px;font:italic clamp(1.25rem,1.7vw,1.5rem)/1.42 Georgia,serif}
+.feedback figcaption{font-size:1rem;font-weight:bold}
+.feedback span{font-weight:400;font-size:.9rem;color:#45617a}

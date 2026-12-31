@@ -73,3 +73,8 @@ h2{font-size:clamp(2.15rem,9.5vw,3.4rem)}footer{padding-block:24px}
 #area .map img{width:100%;display:block;border-radius:12px;border:1px solid #456485}
 #area{row-gap:28px}#area .map{grid-column:2;grid-row:1/3;justify-self:center}#area>div:first-child{align-self:end}#area>div:first-child p{margin-bottom:0}#contact{align-self:start}
 @media(max-width:760px){#area .map{grid-column:1;grid-row:2}}
+
+.feedback{margin:24px 0 28px;max-width:50ch;border-left:4px solid #59ceff;padding:2px 0 2px 20px}
+.feedback blockquote{margin:0 0 12px;font:italic clamp(1.25rem,1.7vw,1.5rem)/1.42 Georgia,serif}
+.feedback figcaption{font-size:1rem;font-weight:bold}
+.feedback span{font-weight:400;font-size:.9rem;color:#bdd5ec}
