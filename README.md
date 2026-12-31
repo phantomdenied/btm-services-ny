@@ -20,3 +20,13 @@ GitHub Pages serves the `docs/` folder on `main`. No build step is required.
 ## Style 2
 
 [Mountain Sunset & Chrome](https://phantomdenied.github.io/btm-services-ny/designs/02/) pairs the original BTM logo and promotional graphics with a generated mountain background.
+
+## Style 4
+
+[Mountain Blue](https://phantomdenied.github.io/btm-services-ny/designs/04/) combines the Style 3 estimate workflow with BTM's promotional graphics and the Style 2 backdrop.
+
+[Full-size service area map](https://phantomdenied.github.io/btm-services-ny/designs/04/service-area.png) ? [Vector file](docs/designs/04/service-area.svg)
+
+The map uses the [U.S. Census Bureau 2021 cartographic boundaries](https://www.census.gov/geographies/mapping-files/2021/geo/carto-boundary-file.html) at 1:500,000. This vintage preserves Fairfield County before the [Connecticut reporting change](https://cdn.www.census.gov/programs-surveys/acs/technical-documentation/user-notes/2023-01.html). The four highlighted counties come from BTM's flyer. No business address is inferred.
+
+To reproduce the map, save the [national county KML archive](https://www2.census.gov/geo/tiger/GENZ2021/kml/cb_2021_us_county_500k.zip) as counties.zip and run python build-map.py from the repository root. Export the resulting SVG at 1600 pixels wide for the PNG.
