@@ -10,12 +10,13 @@
 *{box-sizing:border-box}body{margin:0;color:#0a203c;font:16px/1.55 Arial,sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}header,section,footer{padding-inline:max(6vw,(100vw - 1240px)/2)}header,nav,.brand,.btn,.links,footer,.label{display:flex;align-items:center}header,footer{justify-content:space-between;padding-block:15px}nav{gap:3vw;font-weight:bold;font-size:.95rem}.brand{gap:10px;font:800 2rem Barlow;white-space:nowrap}.brand span{color:#0864d5}.btn{display:inline-flex;justify-content:center;background:#0864d5;color:white;padding:13px 23px;border-radius:6px;font-weight:bold;gap:10px}.btn:hover{background:#064da5;text-decoration:none}.btn svg{width:21px}
 .hero{background:linear-gradient(90deg,#02152df7,#041c39dd 32%,#061e3e66 63%,#0018320a),url(home.jpg) center 54%/cover;color:white;padding-block:clamp(68px,7vw,116px)}
 .label{font-weight:bold;font-size:.88rem;letter-spacing:2px;text-transform:uppercase;gap:12px;color:#0964ce}.label:before{content:"";width:38px;height:3px;background:#1984ff}.hero .label{color:white}
-h1,h2,h3{font:800 clamp(3rem,6.25vw,5.8rem)/.99 Barlow;text-transform:uppercase;margin:22px 0}h1 span{color:#65baff;display:block}p{font-size:1.15rem;max-width:510px;margin:0 0 30px}.links{gap:16px;flex-wrap:wrap}.links .btn{padding:16px 26px}.outline{background:#061c3959;border:1px solid #ffffffa8}.links .outline{padding:15px 25px}
+h1,h2,h3{font:800 clamp(3rem,6.25vw,5.8rem)/.99 Barlow;text-transform:uppercase;margin:22px 0}h1 span{color:#65baff;display:block}p{font-size:1.15rem;max-width:510px;margin:0 0 30px}.links{gap:16px;flex-wrap:wrap}
 section{padding-block:68px}h2{font-size:clamp(2.6rem,4vw,4rem);margin-top:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}.project,.contact{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:7vw}.project{background:#f0f5fb}.project img{width:100%;max-width:470px;justify-self:center;border-radius:12px}.contact{background:#071e39;color:white}.contact .label{color:#78c3ff}.contact a:not(.btn),.project a{font-weight:bold;text-decoration:underline}.contact p:last-child{margin:18px 0 0}footer{padding-block:26px;gap:20px;flex-wrap:wrap}footer img{width:60px;border-radius:50%}
 
 .mark{display:block;width:100%}
 .brand .mark,footer .mark{width:clamp(100px,10vw,148px)}
-header{padding-block:8px}
+html{scroll-padding-top:79px}
+header{padding-block:8px;position:sticky;top:0;z-index:10;background:#fff;box-shadow:0 2px 12px #0a203c1f}
 .hero{display:flex;align-items:center;justify-content:space-between;background-image:linear-gradient(90deg,#01152cf7,#051934c9 50%,#00142c77),url(home.jpg)}
 .heroLogo{width:46%;order:2;filter:drop-shadow(0 12px 18px #0008)}
 .copy{width:53%}
@@ -23,7 +24,7 @@ h1{font-size:clamp(3.5rem,6.3vw,5.9rem)}
 .serviceLayout{display:grid;grid-template-columns:40% 55%;align-items:center;justify-content:space-between}
 .grid{display:block;margin:0}
 .copy p:first-of-type{margin-bottom:14px}
-.copy .coverage{font-size:1rem;line-height:1.45;color:#d9eeff;text-wrap:pretty}
+.copy .coverage{margin-bottom:0;font-size:1rem;line-height:1.45;color:#d9eeff;text-wrap:pretty}
 .service{border-bottom:1px solid #ccd8e6;transition:background-color .18s}
 .service:has([aria-expanded=true]){background:#eaf4ff}
 .service button{background:none;border:0;color:inherit;cursor:pointer;display:flex;align-items:center;text-align:left;width:100%;gap:15px;font:inherit;font-weight:bold;padding:13px 12px}
@@ -40,8 +41,8 @@ h1{font-size:clamp(3.5rem,6.3vw,5.9rem)}
 .before{position:absolute;top:12px;left:12px;background:#071e39ed;color:#fff;font:bold .78rem/1.25 Arial,sans-serif;letter-spacing:.1em;padding:5px 10px;border-radius:4px}
 .outward{display:inline-block;margin-left:.25em;font-size:.95em}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
- .btn:not(.outline){transition:transform .16s ease,background-color .16s ease}
- .btn:not(.outline):hover{transform:translateY(-2px)}
+ .btn{transition:transform .16s ease,background-color .16s ease}
+ .btn:hover{transform:translateY(-2px)}
 }
 @media(prefers-reduced-motion:reduce){.answer,.service{transition:none}}
 .poster{display:block;justify-self:center;cursor:zoom-in}
@@ -50,20 +51,21 @@ h1{font-size:clamp(3.5rem,6.3vw,5.9rem)}
 .winter .label{color:#73c5ff}
 .winter .btn{text-decoration:none}
 .winter img{max-width:100%}
-@media(max-width:1050px){nav{display:none}.links .btn{padding:13px}.links{gap:10px}.copy{width:58%}.heroLogo{width:41%}}
+@media(max-width:1050px){nav{display:none}.copy{width:58%}.heroLogo{width:41%}}
 @media(max-width:800px){
+html{scroll-padding-top:56px}
 header,section,footer{padding-inline:5vw}
 .brand{font-size:1.35rem;gap:5px}.brand .mark{width:clamp(78px,22vw,120px)}
 header .btn{padding:10px;font-size:.85rem}header .btn svg{display:none}
 .hero{flex-direction:column;text-align:center;padding-block:36px 45px;background-position:center}
 .heroLogo{order:0;width:min(86%,360px);margin-bottom:20px}.copy{width:100%}
-.hero .label,.hero .links{justify-content:center}.hero .label:after{content:'';width:38px;height:3px;background:#1984ff}
+.hero .label{justify-content:center}.hero .label:after{content:'';width:38px;height:3px;background:#1984ff}
 h1{font-size:clamp(2.55rem,11vw,4.5rem);margin:16px 0}.label{font-size:.8rem}
-.links .btn{font-size:.88rem;padding:13px 11px}p{font-size:1.04rem}.hero p{margin-inline:auto}
+p{font-size:1.04rem}.hero p{margin-inline:auto}
 .project,.contact,.serviceLayout{grid-template-columns:1fr;gap:30px}section{padding-block:42px}
 footer{font-size:.9rem}.winter .poster{grid-row:1}
 }
-@media(max-width:365px){.brand div{font-size:1rem}.hero .links{flex-direction:column}}
+@media(max-width:365px){.brand div{font-size:1rem}}
 
 #area .map{display:block;max-width:435px;width:100%;cursor:zoom-in}
 #area .map img{width:100%;display:block;border-radius:12px;border:1px solid #456485}
@@ -88,10 +90,9 @@ footer{font-size:.9rem}.winter .poster{grid-row:1}
 <div class="heroLogo"><svg viewBox="0 0 1536 768" class="mark" role="img" aria-label="BTM"><image href="btm.png" width="1536" height="768" clip-path="url(#cut)"/></svg></div><div class="copy"><div class="label">Better Than Most</div>
 <h1>Handyman &amp;<span>Property Maintenance</span></h1>
 <p>From bathroom upgrades to lawn care and snow removal, we handle the work inside and outside your home.</p>
-<p class="coverage">Serving Putnam, Westchester and Dutchess counties in NY and Fairfield County, CT.</p>
-<div class="links"><a class="btn" href="#contact">Request an Estimate</a><a class="btn outline" href="#services">View Services</a></div></div>
+<p class="coverage">Serving Putnam, Westchester and Dutchess counties in NY and Fairfield County, CT.</p></div>
 </section>
-<section id="services"><div class="label">What we do</div><h2>Our Services</h2>
+<section id="services"><h2>Our Services</h2>
 <div class="serviceLayout"><div class="grid"></div>
 <a class="poster" href="services.jpg" aria-label="Open the full-size BTM Services NY banner"><img src="services.jpg" alt="BTM Services NY handyman and property maintenance services in Putnam, Westchester, Dutchess and Fairfield counties"></a></div></section>
 <section class="project winter">
