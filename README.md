@@ -1,5 +1,7 @@
 # BTM Services NY
 
+[Style 3 — Simple & Bright](https://phantomdenied.github.io/btm-services-ny/designs/03/) uses an illustrative generated cabinet repair image and Tyler’s actual bathroom project. The estimate form prepares a draft in the visitor’s email app.
+
 [Current website](https://phantomdenied.github.io/btm-services-ny/) · [Design previews](https://phantomdenied.github.io/btm-services-ny/designs/)
 
 GitHub Pages serves the `docs/` folder on `main`. No build step is required.
