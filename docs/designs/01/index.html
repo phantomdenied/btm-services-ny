@@ -14,6 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="BTM Services NY logo with the words Handyman and Property Maintenance">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="btm.webp">
 <link rel="icon" href="logo.jpg">
 <style>
 @font-face{font-family:Barlow;src:url(barlow.ttf);font-weight:800;font-display:swap}
@@ -88,9 +89,27 @@ header .btn{white-space:nowrap}
 .feedback blockquote{margin:0 0 12px;font:italic clamp(1.25rem,1.7vw,1.5rem)/1.42 Georgia,serif}
 .feedback figcaption{font-size:1rem;font-weight:bold}
 .feedback span{font-weight:400;font-size:.9rem;color:#45617a}
+
+h1 b{display:block;font-weight:inherit}
+.shine{transform:skewX(-20deg)}
+@media(prefers-reduced-motion:no-preference){
+ .heroLogo.wait{opacity:0}
+ .heroLogo.go{animation:logoIn .9s cubic-bezier(.2,1.3,.4,1) backwards}
+ .heroLogo.go .shine{animation:gleam 1.1s .75s ease-in-out}
+ .hero .label{animation:rise .6s .25s ease-out backwards}
+ h1 b,h1 span{animation:wipe .7s .4s cubic-bezier(.2,.8,.2,1) backwards}
+ h1 span{animation-delay:.6s}
+ .hero p{animation:rise .6s .95s ease-out backwards}
+ .hero .coverage{animation-delay:1.1s}
+}
+@keyframes logoIn{from{opacity:0;transform:translateY(-24px) scale(.72)}55%{opacity:1}}
+@keyframes gleam{to{transform:translateX(2300px) skewX(-20deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes wipe{from{opacity:0;clip-path:inset(-10% 100% -10% 0);transform:translateX(-34px)}to{clip-path:inset(-10% -5% -10% 0)}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <clipPath id="cut"><path clip-rule="evenodd" d="M47 718 L189 490 101 476 Q72 455 112 436 L187 391 Q169 381 195 359 L205 351 Q186 340 215 315 Q204 303 237 278 Q225 271 258 230 Q278 184 299 235 L315 215 Q302 211 335 185 L358 137 Q376 106 394 149 L437 213 535 131 Q548 121 560 130 L592 153 675 122 705 130 826 25 Q844 15 859 29 L974 126 1008 117 1141 215 1152 205 1166 218 Q1163 204 1188 191 L1211 145 Q1228 106 1247 151 L1293 215 1311 210 1324 222 1341 252 1368 290 1360 294 1389 327 1382 337 1407 365 1402 379 1488 421 Q1498 439 1477 447 L1437 482 1285 739 1265 745 1184 745 Q1143 746 1160 711 L1205 629 1097 710 Q1069 719 1054 696 L1019 598 949 734 930 744 810 744 Q780 735 804 701 L916 513 865 513 735 737 718 745 589 745 572 730 575 716 Q536 743 453 745 L71 743 Q48 740 47 718 Z M346 521 L361 497 513 497 Q498 521 454 521 Z M274 637 L291 608 467 608 Q494 611 430 637 Z M636 622 Q644 592 626 572 L661 505 722 505 654 625 Z M1117 433 L1255 433 1134 520 Z"/></clipPath>
+<linearGradient id="gleam"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 </defs></svg>
 <header>
 <a class="brand" href="#top"><svg viewBox="0 0 1536 768" class="mark" role="img" aria-label="BTM"><image href="btm.webp" width="1536" height="768" clip-path="url(#cut)"/></svg><div>SERVICES <span>NY</span></div></a>
@@ -99,8 +118,21 @@ header .btn{white-space:nowrap}
 </header>
 <main>
 <section class="hero">
-<div class="heroLogo"><svg viewBox="0 0 1536 768" class="mark" role="img" aria-label="BTM"><image href="btm.webp" width="1536" height="768" clip-path="url(#cut)"/></svg></div><div class="copy"><div class="label">Better Than Most</div>
-<h1>Handyman &amp;<span>Property Maintenance</span></h1>
+<div class="heroLogo"><svg viewBox="0 0 1536 768" class="mark" role="img" aria-label="BTM"><image href="btm.webp" width="1536" height="768" clip-path="url(#cut)"/><g clip-path="url(#cut)"><rect class="shine" x="-520" y="-100" width="420" height="968" fill="url(#gleam)"/></g></svg></div>
+<script>
+// Hold the logo's entrance until its picture has arrived, but never for long
+(() => {
+  const logo = document.querySelector('.heroLogo')
+  const start = () => { logo.classList.remove('wait'); logo.classList.add('go') }
+  logo.classList.add('wait')
+  const picture = new Image()
+  picture.onload = picture.onerror = start
+  picture.src = 'btm.webp'
+  setTimeout(start, 2500)
+})()
+</script>
+<div class="copy"><div class="label">Better Than Most</div>
+<h1><b>Handyman &amp;</b><span>Property Maintenance</span></h1>
 <p>From bathroom upgrades to lawn care and snow removal, we handle the work inside and outside your home.</p>
 <p class="coverage">Serving Putnam, Westchester and Dutchess counties in NY and Fairfield County, CT.</p></div>
 </section>
