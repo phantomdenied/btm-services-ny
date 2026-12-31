@@ -9,7 +9,7 @@ GitHub Pages serves the `docs/` folder on `main`. No build step is required.
 ## Designs
 
 - [01 — Navy & Sky Blue](https://phantomdenied.github.io/btm-services-ny/designs/01/) uses a stock [home exterior](https://images.unsplash.com/photo-1568605114967-8130f3a36994), the BTM logo and a bathroom project from [BTM Services NY](https://www.facebook.com/people/BTM-Services-NY/61596367023982/). Barlow Condensed is bundled under the [SIL Open Font License](docs/designs/01/OFL.txt).
-- [05 — Navy & Sky Blue, Animated](https://phantomdenied.github.io/btm-services-ny/designs/05/) is design 01 with an entrance for the logo and headline, and content that appears as you scroll. The animation is off for visitors who ask for reduced motion.
+- [05 — Navy & Sky Blue, Animated](https://phantomdenied.github.io/btm-services-ny/designs/05/) is the current website. It is design 01 with an entrance for the logo and headline, and content that appears as you scroll. The animation is off for visitors who ask for reduced motion.
 
 ## Adding a new look
 
