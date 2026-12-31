@@ -9,10 +9,11 @@ GitHub Pages serves the `docs/` folder on `main`. No build step is required.
 ## Designs
 
 - [01 — Navy & Sky Blue](https://phantomdenied.github.io/btm-services-ny/designs/01/) uses a stock [home exterior](https://images.unsplash.com/photo-1568605114967-8130f3a36994), the BTM logo and a bathroom project from [BTM Services NY](https://www.facebook.com/people/BTM-Services-NY/61596367023982/). Barlow Condensed is bundled under the [SIL Open Font License](docs/designs/01/OFL.txt).
+- [05 — Navy & Sky Blue, Animated](https://phantomdenied.github.io/btm-services-ny/designs/05/) is design 01 with an entrance for the logo and headline. The animation is off for visitors who ask for reduced motion.
 
 ## Adding a new look
 
-1. Create a new folder such as `docs/designs/05/` with its own index.html and assets. Keep previous versions intact.
+1. Create a new folder such as `docs/designs/06/` with its own index.html and assets. Keep previous versions intact.
 2. Add a link to the new look in `docs/designs/index.html` and this list. Use relative links for GitHub Pages.
 3. Preview with `python -m http.server 8000 --directory docs` and open http://localhost:8000/designs/.
 4. Push to main to publish. To change the default design, update both links in `docs/index.html`.
