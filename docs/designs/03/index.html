@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BTM Services NY | Handyman & Property Maintenance</title>
-<meta name="description" content="Contact Tyler at BTM Services NY for home repairs, installations, lawn care, snow removal and more in Putnam, Dutchess, Westchester and Fairfield counties.">
+<meta name="description" content="Contact BTM Services NY for home repairs, installations, lawn care, snow removal and more in Putnam, Dutchess, Westchester and Fairfield counties.">
 <link rel="icon" href="logo.jpg">
 <link rel="stylesheet" href="style.css?v=map1">
 <body id="top"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -19,7 +19,7 @@
 <div class="intro">
 <div class="tag">BTM Services NY</div>
 <h1>Home repairs <br>and <em>property care.</em></h1>
-<p>From fixing a door to clearing your driveway, Tyler can help with the jobs on your list.</p>
+<p>From fixing a door to clearing your driveway, we can help with the jobs on your list.</p>
 <a href="#estimate" class="btn">Request an estimate</a>
 </div>
 <img src="cabinet.jpg" fetchpriority="high" alt="Handyman fitting a cabinet hinge">
@@ -31,15 +31,15 @@
 <section id="work">
 <a href="bath.jpg" class="project"><img src="bath.jpg" loading="lazy" alt="Danbury bathroom renovation before and after, showing the new vanity and shower"></a>
 <div><div class="tag">Danbury, Connecticut</div>
-<h2>A look at Tyler&rsquo;s work</h2>
-<p>For this bathroom renovation, Tyler started with exposed framing. A new vanity, a sliding glass shower door and matching black fixtures finished the space.</p>
+<h2>A look at our work</h2>
+<p>For this bathroom renovation, we started with exposed framing. A new vanity, a sliding glass shower door and matching black fixtures finished the space.</p>
 <a class="textlink" href="https://www.facebook.com/people/BTM-Services-NY/61596367023982/">See BTM on Facebook</a></div>
 </section>
 <section id="area">
 <div><div class="tag">Service area</div><h2>Where we work</h2>
 <p>BTM serves Putnam, Westchester and Dutchess counties in New York and Fairfield County in Connecticut.</p>
 <a class="map" href="service-area.png" target="_blank" rel="noopener"><img src="service-area.svg" alt="Open a larger map of all four service counties"></a>
-<p>Have a question? Email Tyler directly at <a href="mailto:tyler@btmservicesny.com">tyler@btmservicesny.com</a>.</p></div>
+<p>Have a question? <a href="mailto:tyler@btmservicesny.com">Email us</a>.</p></div>
 <form id="estimate">
 <h2>Request an estimate</h2>
 <label>What do you need?<select name="service"><option>Multiple jobs or other</option></select></label>
@@ -72,7 +72,7 @@ for(const [title,description,path] of services){
 form.addEventListener('submit',event=>{
   event.preventDefault()
   const {town,details}=form.elements
-  const message=`Hi Tyler,\n\nI'd like an estimate for ${select.value.toLowerCase()} in ${town.value.trim()}.\n\n${details.value.trim()}`
+  const message=`Hi BTM,\n\nI'd like an estimate for ${select.value.toLowerCase()} in ${town.value.trim()}.\n\n${details.value.trim()}`
   location.href='mailto:tyler@btmservicesny.com?subject='+encodeURIComponent('Estimate request - '+select.value)+'&body='+encodeURIComponent(message)
 })
 </script>
