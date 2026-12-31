@@ -66,3 +66,7 @@ footer,.links{flex-wrap:wrap;gap:20px}
  footer{padding-block:24px}
 }
 @media(max-width:370px){.brand div{font-size:.83rem}.grid{grid-template-columns:1fr}}
+
+#area .map{display:block;max-width:435px;width:100%;cursor:zoom-in}
+#area .map img{width:100%;display:block;border-radius:12px;border:1px solid #456485}
+#area .map{margin-bottom:24px}
