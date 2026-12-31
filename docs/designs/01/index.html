@@ -22,13 +22,28 @@ header{padding-block:8px}
 h1{font-size:clamp(3.5rem,6.3vw,5.9rem)}
 .serviceLayout{display:grid;grid-template-columns:40% 55%;align-items:center;justify-content:space-between}
 .grid{display:block;margin:0}
-details{border-bottom:1px solid #ccd8e6}
-summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:15px;font-weight:bold;padding:13px 0}
-summary::-webkit-details-marker{display:none}
-summary svg{width:26px;color:#0964ce}
-summary:after{content:'+';margin-left:auto;font-size:1.25rem;color:#0964ce}
-details[open] summary:after{content:'?'}
-details p{font-size:1rem;margin:0 0 15px 41px}
+.copy p:first-of-type{margin-bottom:14px}
+.copy .coverage{font-size:1rem;line-height:1.45;color:#d9eeff;text-wrap:pretty}
+.service{border-bottom:1px solid #ccd8e6;transition:background-color .18s}
+.service:has([aria-expanded=true]){background:#eaf4ff}
+.service button{background:none;border:0;color:inherit;cursor:pointer;display:flex;align-items:center;text-align:left;width:100%;gap:15px;font:inherit;font-weight:bold;padding:13px 12px}
+.service button:focus-visible{outline:2px solid #0864d5;outline-offset:-2px}
+.service svg{width:26px;color:#0964ce;flex:none}
+.service button:after{content:'+';margin-left:auto;font-size:1.25rem;color:#0964ce}
+.service button[aria-expanded=true]:after{content:'−'}
+.answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .2s ease}
+.answer>div{min-height:0;overflow:hidden}
+[aria-expanded=true]+.answer{grid-template-rows:1fr}
+.answer p{font-size:1rem;margin:0;padding:0 12px 15px 53px}
+#work .poster{position:relative;isolation:isolate;width:min(470px,calc(100% - 14px));margin:0 14px 14px 0}
+#work .poster:before{content:'';position:absolute;inset:0;transform:translate(12px,12px);border:2px solid #2785df;border-radius:12px;z-index:-1}
+.before{position:absolute;top:12px;left:12px;background:#071e39ed;color:#fff;font:bold .78rem/1.25 Arial,sans-serif;letter-spacing:.1em;padding:5px 10px;border-radius:4px}
+.outward{display:inline-block;margin-left:.25em;font-size:.95em}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .btn:not(.outline){transition:transform .16s ease,background-color .16s ease}
+ .btn:not(.outline):hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){.answer,.service{transition:none}}
 .poster{display:block;justify-self:center;cursor:zoom-in}
 .poster img{display:block;width:100%;border-radius:10px}
 .winter{background:#081e38;color:white}
@@ -73,6 +88,7 @@ footer{font-size:.9rem}.winter .poster{grid-row:1}
 <div class="heroLogo"><svg viewBox="0 0 1536 768" class="mark" role="img" aria-label="BTM"><image href="btm.png" width="1536" height="768" clip-path="url(#cut)"/></svg></div><div class="copy"><div class="label">Better Than Most</div>
 <h1>Handyman &amp;<span>Property Maintenance</span></h1>
 <p>From bathroom upgrades to lawn care and snow removal, we handle the work inside and outside your home.</p>
+<p class="coverage">Serving Putnam, Westchester and Dutchess counties in NY and Fairfield County, CT.</p>
 <div class="links"><a class="btn" href="#contact">Request an Estimate</a><a class="btn outline" href="#services">View Services</a></div></div>
 </section>
 <section id="services"><div class="label">What we do</div><h2>Our Services</h2>
@@ -84,14 +100,14 @@ footer{font-size:.9rem}.winter .poster{grid-row:1}
 <a class="poster" href="snow.jpg" aria-label="Open the full-size snow removal flyer"><img src="snow.jpg" alt="BTM Services NY snow removal, walkway clearing and salting"></a>
 </section>
 <section class="project" id="work">
-<a class="poster" href="bath.jpg"><img src="bath.jpg" alt="Danbury bathroom before and after, from exposed framing to a finished vanity and glass shower"></a>
+<a class="poster" href="bath.jpg"><img src="bath.jpg" alt="Danbury bathroom before and after, from exposed framing to a finished vanity and glass shower"><span class="before" aria-hidden="true">BEFORE</span></a>
 <div><div class="label">Our work in Danbury, CT</div><h2>Bathroom renovation</h2>
 <p>Starting with exposed studs, we brought this bathroom back together with a new vanity, an arched mirror and a sliding glass shower door. Black fixtures tie the sink and shower together.</p>
 <figure class="feedback">
 <blockquote>&ldquo;We can&rsquo;t thank you enough! Quality workmanship and it turned out beautifully!&rdquo;</blockquote>
 <figcaption>Kerrianne <span>&middot; Facebook comment</span></figcaption>
 </figure>
-<a href="https://www.facebook.com/people/BTM-Services-NY/61596367023982/">See BTM on Facebook</a></div>
+<a href="https://www.facebook.com/people/BTM-Services-NY/61596367023982/">See BTM on Facebook<span class="outward" aria-hidden="true">↗</span></a></div>
 </section>
 <section id="area" class="contact">
 <div><div class="label">Service area</div><h2>Where we work</h2><p>We serve Putnam, Westchester and Dutchess counties in New York, plus Fairfield County in Connecticut.</p></div>
@@ -113,5 +129,20 @@ const services=[
 ['Demolition','Remove old materials to make room for your renovation.','M8 45H34A8 8 0 0 1 34 61H8A8 8 0 0 1 8 45Z M8 50A3 3 0 0 0 8 56H34A3 3 0 0 0 34 50Z M2 42V31H14V17H30L37 31V42Z M19 22V31H31L27 22Z M34 18 43 5Q46 1 49 5L60 33 55 35 45 14 38 27Z M52 38 60 35 63 44Q64 52 55 53H44L40 45 49 46Z'],
 ['Snow Removal','Driveway plowing, walkway clearing and salting.','M40 12 51 1 63 13 52 24 42 24 40 22Z M44 14 45 20 51 20 57 14 50 7Z M38 23 42 27 29 40 25 36Z M4 39 17 26 37 46 23 60Q7 58 4 39Z M11 38 13 41 20 34 17 31Z M15 46 18 49 26 41 23 38Z M23 52 26 54 33 47 30 44Z M2 43Q6 58 20 61L4 61Z']
 ]
-document.querySelector('.grid').innerHTML=services.map(([title,desc,d])=>`<details><summary><svg viewBox="0 0 64 64" aria-hidden="true" style="fill:currentColor;stroke:none"><path fill-rule="evenodd" d="${d}"/></svg>${title}</summary><p>${desc}</p></details>`).join('')
+const grid = document.querySelector('.grid')
+grid.innerHTML = services.map(([title,desc,d],i) => `
+  <div class="service">
+    <button type="button" aria-expanded="false" aria-controls="service-${i}">
+      <svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="${d}"/></svg>
+      ${title}
+    </button>
+    <div class="answer" id="service-${i}" inert><div><p>${desc}</p></div></div>
+  </div>`).join('')
+grid.addEventListener('click', event => {
+  const button = event.target.closest('button')
+  if (!button) return
+  const expand = button.getAttribute('aria-expanded') !== 'true'
+  button.setAttribute('aria-expanded', String(expand))
+  document.getElementById(button.getAttribute('aria-controls')).inert = !expand
+})
 </script></html>

@@ -50,4 +50,5 @@ out.append('''</g><g font-family="Arial,sans-serif" text-anchor="middle">
 <text x="320" y="700" font-size="22" font-weight="bold" fill="white">BTM Services NY  |  Service area</text>
 <text x="320" y="725" font-size="16" fill="#bdd8f2">County boundaries from the U.S. Census Bureau, 2021</text>
 </g></svg>''')
-Path('docs/designs/04/service-area.svg').write_text('\n'.join(out))
+for design in ('01', '03'):
+    Path(f'docs/designs/{design}/service-area.svg').write_text('\n'.join(out))
