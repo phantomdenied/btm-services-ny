@@ -359,7 +359,8 @@ h1 b{display:block;font-weight:inherit}
 <label>What do you need?<select name="service"><option>Home Repairs</option><option>Installations</option><option>Lawn Maintenance</option><option>Pressure Washing</option><option>Junk Removal</option><option>Moving Help</option><option>Demolition</option><option>Snow Removal</option><option>Something else</option></select></label>
 </div>
 <label>About the job<textarea name="details" rows="4" maxlength="1500" placeholder="What needs doing, and when would you like it done?" required></textarea></label>
-<input class="trap" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input class="trap" name="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Photos (optional, up to 5)<input name="photos" type="file" accept="image/*" multiple></label>
 <button class="btn" type="submit">Send request</button>
 <div class="status" role="status"></div>
 </form>
@@ -436,27 +437,50 @@ if (Element.prototype.animate && !matchMedia('(prefers-reduced-motion:reduce)').
   update()
 }
 
-// The form goes to a service that emails it to Tyler. Paste the address the service gives him here
+// The form goes to a script in Tyler's Google account (form-script/), which emails it to him. Paste its web app address here
 const formAddress = ''
 const form = document.querySelector('.request')
 const { phone, email } = form.elements
 const needContact = () => phone.setCustomValidity(phone.value.trim() || email.value.trim() ? '' : 'Please add a phone number or an email so we can reach you.')
 form.addEventListener('input', needContact)
 needContact()
+// Phone photos are large, so send smaller copies. This also leaves out the location stored in them
+async function shrink(file) {
+  const picture = new Image()
+  picture.src = URL.createObjectURL(file)
+  try {
+    await picture.decode()
+    const scale = Math.min(1, 1600 / Math.max(picture.naturalWidth, picture.naturalHeight))
+    const canvas = document.createElement('canvas')
+    canvas.width = Math.round(picture.naturalWidth * scale)
+    canvas.height = Math.round(picture.naturalHeight * scale)
+    canvas.getContext('2d').drawImage(picture, 0, 0, canvas.width, canvas.height)
+    return canvas.toDataURL('image/jpeg', .8).split(',')[1]
+  } finally {
+    URL.revokeObjectURL(picture.src)
+  }
+}
 form.addEventListener('submit', async event => {
   event.preventDefault()
   const status = form.querySelector('.status'), button = form.querySelector('button')
   const say = (text, bad) => { status.textContent = text; status.classList.toggle('bad', bad) }
   const trouble = 'Sorry, that did not go through. Please email tyler@btmservicesny.com or message us on Facebook.'
   if (!formAddress) return say('This form is not connected yet, so nothing was sent.', true)
+  const files = [...form.elements.photos.files]
+  if (files.length > 5) return say('Please choose up to 5 photos.', true)
   button.disabled = true
   say('Sending…', false)
+  const photos = []
+  for (const file of files) {
+    try { photos.push(await shrink(file)) } catch {
+      button.disabled = false
+      return say(`We could not read ${file.name}. Please remove it or choose another photo.`, true)
+    }
+  }
   try {
-    const data = new FormData(form)
-    for (const [name, value] of [...data]) if (!value.trim()) data.delete(name)
-    data.append('subject', `Estimate request: ${data.get('service')} in ${data.get('town')}`)
-    const reply = await fetch(formAddress, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-    if (!reply.ok) throw new Error(reply.status)
+    const data = { ...Object.fromEntries(new FormData(form)), photos }
+    const reply = await fetch(formAddress, { method: 'POST', body: JSON.stringify(data) })
+    if (!reply.ok || !(await reply.json()).ok) throw new Error('not sent')
     form.reset()
     needContact()
     say('Thank you! Your request was sent. We’ll be in touch.', false)

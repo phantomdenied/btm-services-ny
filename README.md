@@ -10,6 +10,8 @@ Preview with `python -m http.server 8000 --directory docs` and open http://local
 
 `docs/preview/` is a test copy of the site with faint generated photos behind the services. Search engines are asked to skip it.
 
+Its estimate form sends to `form-script/estimate-form.gs`, which runs as a web app in the BTM Google account and emails each request with its photos. The web app address goes in `formAddress` in the page.
+
 ## Web address
 
 The full web address appears in `docs/index.html`, `docs/404.html`, `docs/robots.txt` and `docs/sitemap.xml`. Update all four when the domain changes. `docs/404.html` sends old design links to the website.
