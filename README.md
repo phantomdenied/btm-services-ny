@@ -8,6 +8,8 @@ It uses a stock [home exterior](https://images.unsplash.com/photo-1568605114967-
 
 Preview with `python -m http.server 8000 --directory docs` and open http://localhost:8000/. Push to main to publish.
 
+`docs/preview/` is a test copy of the site with faint generated photos behind the services. Search engines are asked to skip it.
+
 ## Web address
 
 The full web address appears in `docs/index.html`, `docs/404.html`, `docs/robots.txt` and `docs/sitemap.xml`. Update all four when the domain changes. `docs/404.html` sends old design links to the website.
