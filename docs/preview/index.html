@@ -351,19 +351,19 @@ grid.addEventListener('click', event => {
 if (Element.prototype.animate && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
   const arriving = 'cubic-bezier(.2,.8,.2,1)', leaving = 'cubic-bezier(.5,0,.8,.5)'
   const entrances = {
-    wipe: [
-      { opacity: 0, clipPath: 'inset(-10% 100% -10% 0)', transform: 'translateX(-60px)' },
-      { opacity: 1, clipPath: 'inset(-10% -5% -10% 0)', transform: 'none' }],
-    pop: [{ opacity: 0, transform: 'translateY(26px) scale(.94)' }, { opacity: 1, transform: 'none' }],
-    rise: [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }]
+    slide: [
+      { opacity: 0, transform: 'translateX(-22px)' },
+      { opacity: 1, transform: 'none' }],
+    pop: [{ opacity: 0, transform: 'translateY(10px) scale(.985)' }, { opacity: 1, transform: 'none' }],
+    rise: [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }]
   }
   const selector = 'section:not(.hero) :is(h2,.label,.service,.poster,.feedback,.links,.map),section:not(.hero) div>p:not(.answer p),.winter .btn,#work div>a'
   // The services heading and first rows always stay, so the first screen shows there is more below
   const pieces = [...document.querySelectorAll(selector)]
     .filter(el => !el.matches('#services h2, .service:nth-child(-n+3)'))
     .map(el => {
-      const kind = el.matches('h2') ? 'wipe' : el.matches('.poster,.map') ? 'pop' : 'rise'
-      const motion = el.animate(entrances[kind], { duration: 700, easing: arriving, fill: 'backwards' })
+      const kind = el.matches('h2') ? 'slide' : el.matches('.poster,.map') ? 'pop' : 'rise'
+      const motion = el.animate(entrances[kind], { duration: 600, easing: arriving, fill: 'backwards' })
       motion.pause()
       return { el, motion, shown: false }
     })
@@ -382,11 +382,11 @@ if (Element.prototype.animate && !matchMedia('(prefers-reduced-motion:reduce)').
       const { el, motion } = piece
       const top = pageTop(el), place = (top - scrollY) / height
       // Pieces near the foot of the page get extra room, so the contact buttons do not vanish too soon
-      const exit = Math.max(.76, (top - furthest) / height + .1)
-      if (!piece.shown && (place < (down ? .84 : .76) || atEnd)) {
+      const exit = Math.max(.92, (top - furthest) / height + .1)
+      if (!piece.shown && (place < (down ? .97 : .92) || atEnd)) {
         piece.shown = true
         if (place < 0 && top + el.offsetHeight < scrollY) { motion.playbackRate = 1; motion.finish(); continue }
-        if (!motion.currentTime) motion.effect.updateTiming({ delay: Math.min(turn++, 8) * 80, easing: arriving })
+        if (!motion.currentTime) motion.effect.updateTiming({ delay: Math.min(turn++, 6) * 50, easing: arriving })
         motion.playbackRate = 1
         motion.play()
       } else if (piece.shown && up && place > exit && !atEnd && !el.matches(':focus-visible') && !el.querySelector(':focus-visible')) {
