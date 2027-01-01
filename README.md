@@ -8,9 +8,9 @@ It uses a stock [home exterior](https://images.unsplash.com/photo-1568605114967-
 
 Preview with `python -m http.server 8000 --directory docs` and open http://localhost:8000/. Push to main to publish.
 
-`docs/preview/` is a test copy of the site with faint generated photos behind the services. Search engines are asked to skip it.
+The faint photos behind the services are generated pictures, in `docs/assets/services/`.
 
-Its estimate form sends to `form-script/estimate-form.gs`, which runs as a web app in the BTM Google account and emails each request with its photos. The web app address goes in `formAddress` in the page.
+The estimate form sends to `form-script/estimate-form.gs`, which runs as a web app in the BTM Google account and emails each request with its photos. The web app address goes in `formAddress` in `docs/index.html`. While that is empty, the page shows an email button instead of the form.
 
 ## Web address
 
