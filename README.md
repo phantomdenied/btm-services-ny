@@ -12,7 +12,7 @@ The faint photos behind the services are generated pictures, in `docs/assets/ser
 
 The estimate form sends to `form-script/estimate-form.gs`, which runs as a web app in the BTM Google account and emails each request with its photos. The web app address goes in `formAddress` in `docs/index.html`. While that is empty, the page shows an email button instead of the form.
 
-`docs/preview/` is a separate copy of the page for trying out changes. Its form shows but does not send. It shares the pictures in `docs/assets/`.
+Changes are tried out first in the separate [btm-preview](https://github.com/phantomdenied/btm-preview) project.
 
 ## Web address
 
