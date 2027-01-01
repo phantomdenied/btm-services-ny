@@ -215,13 +215,6 @@ h1 b{display:block;font-weight:inherit}
  .hero p{animation:rise .6s .95s ease-out backwards}
  .hero .coverage{animation-delay:1.1s}
 }
-@media screen and (prefers-reduced-motion:no-preference){
- .pending{opacity:0}
- .enter{animation:rise .65s var(--delay,0s) cubic-bezier(.2,.8,.2,1) backwards}
- h2.enter{animation-name:wipe}
- .poster.enter,.map.enter{animation:pop .8s var(--delay,0s) cubic-bezier(.2,.8,.2,1) backwards}
-}
-@keyframes pop{from{opacity:0;transform:translateY(26px) scale(.94)}}
 @keyframes logoIn{from{opacity:0;transform:translateY(-24px) scale(.72)}55%{opacity:1}}
 @keyframes gleam{to{transform:translateX(2300px) skewX(-20deg)}}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
@@ -354,26 +347,61 @@ grid.addEventListener('click', event => {
   document.getElementById(button.getAttribute('aria-controls')).inert = !expand
 })
 
-// Bring each piece in the first time it scrolls into view
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-  const pieces = document.querySelectorAll('section:not(.hero) :is(h2,.label,.service,.poster,.feedback,.links,.map),section:not(.hero) div>p:not(.answer p),.winter .btn,#work div>a')
-  const observer = new IntersectionObserver(entries => {
-    let turn = 0
-    for (const { target, isIntersecting, boundingClientRect } of entries) {
-      const passed = boundingClientRect.bottom < 0
-      if (!isIntersecting && !passed) continue
-      observer.unobserve(target)
-      target.classList.remove('pending')
-      if (passed) continue
-      target.style.setProperty('--delay', `${Math.min(turn++, 8) * 0.08}s`)
-      target.classList.add('enter')
-    }
-  }, { rootMargin: '0px 0px -8% 0px' })
-  for (const piece of pieces) {
-    // The services heading and first rows stay visible, so the first screen shows there is more below
-    if (piece.matches('#services h2, .service:nth-child(-n+3)')) continue
-    piece.classList.add('pending')
-    observer.observe(piece)
+// Bring each piece in as the page scrolls down, and play it backwards on the way up
+if (Element.prototype.animate && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const arriving = 'cubic-bezier(.2,.8,.2,1)', leaving = 'cubic-bezier(.5,0,.8,.5)'
+  const entrances = {
+    wipe: [
+      { opacity: 0, clipPath: 'inset(-10% 100% -10% 0)', transform: 'translateX(-60px)' },
+      { opacity: 1, clipPath: 'inset(-10% -5% -10% 0)', transform: 'none' }],
+    pop: [{ opacity: 0, transform: 'translateY(26px) scale(.94)' }, { opacity: 1, transform: 'none' }],
+    rise: [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }]
   }
+  const selector = 'section:not(.hero) :is(h2,.label,.service,.poster,.feedback,.links,.map),section:not(.hero) div>p:not(.answer p),.winter .btn,#work div>a'
+  // The services heading and first rows always stay, so the first screen shows there is more below
+  const pieces = [...document.querySelectorAll(selector)]
+    .filter(el => !el.matches('#services h2, .service:nth-child(-n+3)'))
+    .map(el => {
+      const kind = el.matches('h2') ? 'wipe' : el.matches('.poster,.map') ? 'pop' : 'rise'
+      const motion = el.animate(entrances[kind], { duration: 700, easing: arriving, fill: 'backwards' })
+      motion.pause()
+      return { el, motion, shown: false }
+    })
+  // Measured from the layout, so a piece's own movement cannot trigger it again
+  const pageTop = el => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y }
+  const page = document.documentElement
+  let last = -1, queued = false
+  function update() {
+    queued = false
+    const up = scrollY < last, down = scrollY > last, height = page.clientHeight
+    const furthest = page.scrollHeight - height
+    const atEnd = scrollY >= furthest - 4
+    last = scrollY
+    let turn = 0
+    for (const piece of pieces) {
+      const { el, motion } = piece
+      const top = pageTop(el), place = (top - scrollY) / height
+      // Pieces near the foot of the page get extra room, so the contact buttons do not vanish too soon
+      const exit = Math.max(.76, (top - furthest) / height + .1)
+      if (!piece.shown && (place < (down ? .84 : .76) || atEnd)) {
+        piece.shown = true
+        if (place < 0 && top + el.offsetHeight < scrollY) { motion.playbackRate = 1; motion.finish(); continue }
+        if (!motion.currentTime) motion.effect.updateTiming({ delay: Math.min(turn++, 8) * 80, easing: arriving })
+        motion.playbackRate = 1
+        motion.play()
+      } else if (piece.shown && up && place > exit && !atEnd && !el.matches(':focus-visible') && !el.querySelector(':focus-visible')) {
+        piece.shown = false
+        if (motion.playState === 'finished') motion.effect.updateTiming({ delay: 0, easing: leaving })
+        motion.playbackRate = -1.3
+        motion.play()
+      }
+    }
+  }
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update) } }
+  addEventListener('scroll', queue, { passive: true })
+  addEventListener('resize', queue)
+  addEventListener('load', queue)
+  addEventListener('beforeprint', () => pieces.forEach(({ motion }) => motion.cancel()))
+  update()
 }
 </script></html>
