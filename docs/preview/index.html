@@ -223,6 +223,21 @@ h1 b{display:block;font-weight:inherit}
 /* A faint photo behind each service, fading out towards the words */
 .service{position:relative;isolation:isolate;overflow:hidden}
 .service:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--photo) right var(--y)/min(100%,420px) auto no-repeat;opacity:var(--o);-webkit-mask:linear-gradient(90deg,transparent 25%,#000 90%);mask:linear-gradient(90deg,transparent 25%,#000 90%)}
+
+.request{background:#fff;color:#0a203c;border-radius:12px;padding:22px;margin-bottom:24px;max-width:510px}
+.request label{display:block;font-weight:bold;font-size:.95rem;margin-bottom:14px}
+.request :is(input,select,textarea){display:block;width:100%;font:400 1rem/1.4 Arial,sans-serif;color:inherit;background:#fff;border:1px solid #8498ad;border-radius:6px;padding:11px;margin-top:5px}
+.request select{height:46px}
+.request textarea{resize:vertical}
+.request :is(input,select,textarea):focus{outline:2px solid #0864d5;border-color:#0864d5}
+.request small{display:block;margin:-6px 0 14px;font-size:.88rem;color:#45617a}
+.request .pair{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.request .btn{border:0;width:100%;font:bold 1rem Arial,sans-serif;padding:15px;cursor:pointer}
+.request .btn[disabled]{opacity:.6}
+.request .trap{position:absolute;left:-9999px;width:1px}
+.status:not(:empty){margin-top:14px;font-weight:bold}
+.status.bad{color:#b3261e}
+@media(max-width:480px){.request .pair{grid-template-columns:1fr}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <clipPath id="cut"><path clip-rule="evenodd" d="M47 718 L189 490 101 476 Q72 455 112 436 L187 391 Q169 381 195 359 L205 351 Q186 340 215 315 Q204 303 237 278 Q225 271 258 230 Q278 184 299 235 L315 215 Q302 211 335 185 L358 137 Q376 106 394 149 L437 213 535 131 Q548 121 560 130 L592 153 675 122 705 130 826 25 Q844 15 859 29 L974 126 1008 117 1141 215 1152 205 1166 218 Q1163 204 1188 191 L1211 145 Q1228 106 1247 151 L1293 215 1311 210 1324 222 1341 252 1368 290 1360 294 1389 327 1382 337 1407 365 1402 379 1488 421 Q1498 439 1477 447 L1437 482 1285 739 1265 745 1184 745 Q1143 746 1160 711 L1205 629 1097 710 Q1069 719 1054 696 L1019 598 949 734 930 744 810 744 Q780 735 804 701 L916 513 865 513 735 737 718 745 589 745 572 730 575 716 Q536 743 453 745 L71 743 Q48 740 47 718 Z M346 521 L361 497 513 497 Q498 521 454 521 Z M274 637 L291 608 467 608 Q494 611 430 637 Z M636 622 Q644 592 626 572 L661 505 722 505 654 625 Z M1117 433 L1255 433 1134 520 Z"/></clipPath>
@@ -331,8 +346,24 @@ h1 b{display:block;font-weight:inherit}
 <section id="area" class="contact">
 <div><h2>Where we work</h2><p>We serve Putnam, Westchester and Dutchess counties in New York, plus Fairfield County in Connecticut.</p></div>
 <a class="map" href="../assets/service-area.png" target="_blank" rel="noopener"><img src="../assets/service-area.svg" width="640" height="740" loading="lazy" alt="Open a larger map of all four service counties"></a>
-<div id="contact"><h2>Get an estimate</h2><p>Tell us what you need, where the job is and when you’d like it done. Include a photo if you have one.</p>
-<div class="links"><a class="btn" href="mailto:tyler@btmservicesny.com?subject=Estimate%20request&amp;body=Hi%20BTM%2C%0A%0AI%27d%20like%20an%20estimate%20for%3A%20%0ATown%3A%20%0APreferred%20timing%3A%20%0AName%3A%20">Contact us</a><a class="btn outline" href="https://m.me/61596367023982" target="_blank" rel="noopener">Message us on Facebook</a></div>
+<div id="contact"><h2>Get an estimate</h2><p>Tell us what you need and how to reach you. We’ll get back to you about the job.</p>
+<form class="request" method="post">
+<label>Your name<input name="name" autocomplete="name" maxlength="80" required></label>
+<div class="pair">
+<label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+<label>Email<input name="email" type="email" autocomplete="email" maxlength="120"></label>
+</div>
+<small>Fill in whichever one you’d like us to use.</small>
+<div class="pair">
+<label>Town<input name="town" autocomplete="address-level2" maxlength="80" required></label>
+<label>What do you need?<select name="service"><option>Home Repairs</option><option>Installations</option><option>Lawn Maintenance</option><option>Pressure Washing</option><option>Junk Removal</option><option>Moving Help</option><option>Demolition</option><option>Snow Removal</option><option>Something else</option></select></label>
+</div>
+<label>About the job<textarea name="details" rows="4" maxlength="1500" placeholder="What needs doing, and when would you like it done?" required></textarea></label>
+<input class="trap" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn" type="submit">Send request</button>
+<div class="status" role="status"></div>
+</form>
+<div class="links"><a class="btn outline" href="https://m.me/61596367023982" target="_blank" rel="noopener">Message us on Facebook</a></div>
 <p style="margin-top:18px"><strong style="user-select:all;-webkit-user-select:all;overflow-wrap:anywhere">tyler@btmservicesny.com</strong></p>
 </div>
 </section></main>
@@ -404,4 +435,34 @@ if (Element.prototype.animate && !matchMedia('(prefers-reduced-motion:reduce)').
   addEventListener('beforeprint', () => pieces.forEach(({ motion }) => motion.cancel()))
   update()
 }
+
+// The form goes to a service that emails it to Tyler. Paste the address the service gives him here
+const formAddress = ''
+const form = document.querySelector('.request')
+const { phone, email } = form.elements
+const needContact = () => phone.setCustomValidity(phone.value.trim() || email.value.trim() ? '' : 'Please add a phone number or an email so we can reach you.')
+form.addEventListener('input', needContact)
+needContact()
+form.addEventListener('submit', async event => {
+  event.preventDefault()
+  const status = form.querySelector('.status'), button = form.querySelector('button')
+  const say = (text, bad) => { status.textContent = text; status.classList.toggle('bad', bad) }
+  const trouble = 'Sorry, that did not go through. Please email tyler@btmservicesny.com or message us on Facebook.'
+  if (!formAddress) return say('This form is not connected yet, so nothing was sent.', true)
+  button.disabled = true
+  say('Sending…', false)
+  try {
+    const data = new FormData(form)
+    for (const [name, value] of [...data]) if (!value.trim()) data.delete(name)
+    data.append('subject', `Estimate request: ${data.get('service')} in ${data.get('town')}`)
+    const reply = await fetch(formAddress, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+    if (!reply.ok) throw new Error(reply.status)
+    form.reset()
+    needContact()
+    say('Thank you! Your request was sent. We’ll be in touch.', false)
+  } catch {
+    say(trouble, true)
+  }
+  button.disabled = false
+})
 </script></html>
